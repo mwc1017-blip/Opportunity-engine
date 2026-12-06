@@ -1,0 +1,572 @@
+{
+  "run_id": "2026-12-06-scout",
+  "started_at": "2026-12-06T01:40:00+00:00",
+  "model": "claude-opus-5-5 (interactive build session acting as Scout)",
+  "categories_searched": [
+    "alternative_income",
+    "career_consulting",
+    "digital_products",
+    "emerging_ai_business",
+    "financial_quant_research",
+    "market_inefficiency",
+    "open_source_commercial",
+    "public_datasets",
+    "underserved_markets"
+  ],
+  "queries": [
+    "44 CFR 201.6 local mitigation plan update",
+    "RFP hazard mitigation plan update consultant county 2026",
+    "expert network hourly rates",
+    "operational resilience manager salary posting",
+    "Kalshi liquidity incentive program",
+    "OpenFEMA API",
+    "CBCP exam prep price",
+    "CISO Assistant open source",
+    "golf AI swing app subscription price",
+    "interagency third-party guidance 2023",
+    "DraftKings bonus abuse terms"
+  ],
+  "cost": {
+    "cash_usd": 0,
+    "basis": "included in Matt's existing Claude plan; no paid APIs",
+    "tokens_estimate": null
+  },
+  "opportunities": [
+    {
+      "key": "local-hazard-mitigation-planning",
+      "title": "Local hazard mitigation plan work for counties and towns",
+      "category": "underserved_markets",
+      "summary": "Every local government that wants FEMA mitigation project grants needs an approved hazard mitigation plan, revised and resubmitted every five years. Counties procure these updates through public RFPs. Matt's emergency-management background fits, and AI can compress the slowest part: assembling hazard history and risk assessment from public data.",
+      "hypothesis": "Small and mid-size jurisdictions keep issuing HMP update RFPs, and a planning firm will subcontract the risk-assessment and drafting work, or a small jurisdiction will award directly to a credentialed individual.",
+      "contrarian_angle": "Public-sector planning work is usually dismissed as slow, low-margin and relationship-driven. But it is a federally mandated, recurring deliverable on a fixed five-year clock, so demand is predictable in a way most side businesses are not.",
+      "kill_test": "Award notices for 10 recent county HMP RFPs show median awards under $40K, or the same 2-3 large firms win nearly all of them without subcontractors.",
+      "first_experiment": {
+        "description": "Collect award amounts, winners and scopes for 10 recent county HMP RFPs from public procurement records. No outreach.",
+        "cost_usd": 0,
+        "hours": 4,
+        "success_metric": "Median award of $60K or more and at least 3 winning firms that use subcontractors"
+      },
+      "estimates_basis": "Base case assumes one subcontract a year worth about $30K net to Matt. This is a guess pending award data; the only award value found so far is Riverside County's $500K-$2M estimate, a large county and not representative.",
+      "inputs": {
+        "net_income_low_usd": 0,
+        "net_income_base_usd": 30000,
+        "net_income_high_usd": 80000,
+        "demand_signal": 4,
+        "capital_usd": 0,
+        "hours_per_week": 8,
+        "automation": 3,
+        "months_to_first_revenue": 9,
+        "scalability": 2,
+        "competition": 3,
+        "max_loss_usd": 500,
+        "p_success": 0.2,
+        "setup_hours": 40,
+        "ongoing_cost_usd_per_year": 0,
+        "downside_flags": [
+          "employment contract: outside-work clause",
+          "public contracts may require insurance or bonding"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "local-hazard-mitigation-planning#e1",
+          "url": "https://ecfr.io/Title-44/Section-201.6",
+          "kind": "regulation",
+          "claim": "Local plans must be reviewed, revised and resubmitted within 5 years to stay eligible for mitigation project grants, and an approved plan is required for HMGP project grants."
+        },
+        {
+          "id": "local-hazard-mitigation-planning#e2",
+          "url": "https://www.highergov.com/sl/contract-opportunity/ca-hazard-mitigation-planning-and-consultin-59521939/",
+          "kind": "demand",
+          "claim": "Riverside County, CA solicited hazard mitigation planning consultants (RFP EMARC-00038) with an estimated value of $500K to $2M, performance July 2026 to May 2028."
+        },
+        {
+          "id": "local-hazard-mitigation-planning#e3",
+          "url": "https://bouldercounty.gov/government/bids-and-purchasing/bid-opportunities/details/consultant-services-county-hazard-mitigation-plan-update",
+          "kind": "demand",
+          "claim": "Boulder County, CO issued RFP-211-25 for consultant services to update its hazard mitigation plan, due November 2025."
+        }
+      ]
+    },
+    {
+      "key": "expert-network-calls",
+      "title": "Paid expert calls on operational resilience and sports-betting analytics",
+      "category": "alternative_income",
+      "summary": "Expert networks pay practitioners by the hour for phone consultations with investors and consultants. Matt combines operational resilience, BC and quantitative sports betting, which are both areas with active investor interest.",
+      "hypothesis": "Networks will route enough calls on BC/op-res, prediction markets or sportsbook analytics to Matt to earn several thousand dollars a year for about an hour a week.",
+      "contrarian_angle": "Usually dismissed as sporadic pocket money. But setup is a few hours, the downside is close to zero, and regulatory change in prediction markets and operational resilience is exactly what generates investor questions.",
+      "kill_test": "After registering with 3 networks, fewer than 2 call requests in 90 days.",
+      "first_experiment": {
+        "description": "Draft expert profiles for 3 networks for Matt to review. Signing up needs Matt's approval.",
+        "cost_usd": 0,
+        "hours": 3,
+        "success_metric": "2 or more paid call requests within 90 days of registration"
+      },
+      "estimates_basis": "Base case: 20 calls a year at about $300 net per hour, using the low-middle of the published $100-$500 range. Call volume is a guess.",
+      "inputs": {
+        "net_income_low_usd": 0,
+        "net_income_base_usd": 6000,
+        "net_income_high_usd": 25000,
+        "demand_signal": 3,
+        "capital_usd": 0,
+        "hours_per_week": 1,
+        "automation": 1,
+        "months_to_first_revenue": 2,
+        "scalability": 1,
+        "competition": 3,
+        "max_loss_usd": 0,
+        "p_success": 0.5,
+        "setup_hours": 3,
+        "ongoing_cost_usd_per_year": 0,
+        "downside_flags": [
+          "employer confidentiality and outside-work policy"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "expert-network-calls#e1",
+          "url": "https://arbolus.com/resources/how-much-do-expert-networks-pay",
+          "kind": "pricing",
+          "claim": "Most expert consultations pay between $100 and $500 an hour; senior or specialised experts $300-$800."
+        }
+      ]
+    },
+    {
+      "key": "fractional-operational-resilience",
+      "title": "Fractional operational-resilience and BC lead for regional banks, credit unions and fintechs",
+      "category": "career_consulting",
+      "summary": "Smaller regulated institutions face the same third-party and resilience expectations as large banks but cannot justify a full-time senior hire. A fractional lead runs BIA refreshes, third-party contingency reviews and exercises on a retainer.",
+      "hypothesis": "At least two small institutions will pay a monthly retainer for 4-8 hours a week of senior resilience work.",
+      "kill_test": "Ten conversations with credit union or community bank risk officers produce no interest at $150/hour or more.",
+      "first_experiment": {
+        "description": "Draft a one-page fractional offer and a list of 30 target institutions from public data for Matt's review. No outreach.",
+        "cost_usd": 0,
+        "hours": 4,
+        "success_metric": "Matt approves outreach and 3 of the first 15 contacts take a call"
+      },
+      "estimates_basis": "Base case: one retainer at about $150/hour for 5 hours a week, 46 weeks, less self-employment tax, rounded to $35K. Rate is an assumption, not verified.",
+      "inputs": {
+        "net_income_low_usd": 0,
+        "net_income_base_usd": 35000,
+        "net_income_high_usd": 70000,
+        "demand_signal": 3,
+        "capital_usd": 500,
+        "hours_per_week": 6,
+        "automation": 2,
+        "months_to_first_revenue": 4,
+        "scalability": 2,
+        "competition": 3,
+        "max_loss_usd": 1000,
+        "p_success": 0.3,
+        "setup_hours": 30,
+        "ongoing_cost_usd_per_year": 0,
+        "downside_flags": [
+          "employment contract: outside-work and non-compete clauses",
+          "conflict of interest if clients overlap current employer's sector"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "fractional-operational-resilience#e1",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2023-06-09/html/2023-12340.htm",
+          "kind": "regulation",
+          "claim": "US banking agencies' third-party risk guidance expects banks to assess options if a third party's ability to perform is impaired."
+        },
+        {
+          "id": "fractional-operational-resilience#e2",
+          "url": "https://www.dice.com/job-detail/0a7d721b-f956-49c7-b623-8a61e62938aa",
+          "kind": "pricing",
+          "claim": "A New York bank advertises a Head of Operational Resilience Management role at $200,000-$250,000 a year, showing the value placed on senior resilience leadership."
+        }
+      ]
+    },
+    {
+      "key": "senior-resilience-role",
+      "title": "Move to a senior operational-resilience role",
+      "category": "career_consulting",
+      "summary": "A W-2 move from analyst to manager or head of operational resilience, most likely in financial services, is the most direct path to +$50K.",
+      "hypothesis": "Matt qualifies for manager-level resilience roles paying $175K or more in his market or remotely.",
+      "kill_test": "Of 30 sampled US postings with pay ranges for which Matt meets the stated requirements, fewer than 5 have a midpoint of $165K or more.",
+      "first_experiment": {
+        "description": "Sample 30 US operational-resilience and BC manager postings with published pay ranges; record requirements and midpoints.",
+        "cost_usd": 0,
+        "hours": 3,
+        "success_metric": "5 or more qualifying postings with a midpoint of $165K or more"
+      },
+      "estimates_basis": "Base case +$40K pre-tax. The $200-250K posting found requires 10+ years of information-security experience, which Matt may not have, so it is not representative.",
+      "inputs": {
+        "net_income_low_usd": 0,
+        "net_income_base_usd": 40000,
+        "net_income_high_usd": 90000,
+        "demand_signal": 3,
+        "capital_usd": 0,
+        "hours_per_week": 4,
+        "automation": 2,
+        "months_to_first_revenue": 6,
+        "scalability": 1,
+        "competition": 3,
+        "max_loss_usd": 0,
+        "p_success": 0.35,
+        "setup_hours": 40,
+        "ongoing_cost_usd_per_year": 0
+      },
+      "evidence": [
+        {
+          "id": "senior-resilience-role#e1",
+          "url": "https://www.dice.com/job-detail/0a7d721b-f956-49c7-b623-8a61e62938aa",
+          "kind": "demand",
+          "claim": "A New York bank's Head of Operational Resilience Management role pays $200,000-$250,000 and asks for 10+ years in information security or a related field."
+        },
+        {
+          "id": "senior-resilience-role#e2",
+          "url": "https://www.onetonline.org/link/localwages/13-1199.04",
+          "kind": "pricing",
+          "claim": "BLS wage data for Business Continuity Planners: median $83,050, 90th percentile $150,010 (broad occupational category)."
+        },
+        {
+          "id": "senior-resilience-role#e3",
+          "url": "https://builtin.com/job/operational-resilience-manager/9481037",
+          "kind": "context",
+          "claim": "A BMO Operational Resilience Manager role in Toronto listed CAD $69,000-$129,000, showing wide variation by employer and market."
+        }
+      ]
+    },
+    {
+      "key": "kalshi-liquidity-rewards",
+      "title": "Earn Kalshi liquidity rewards by quoting sports markets at model prices",
+      "category": "market_inefficiency",
+      "summary": "Kalshi pays daily rewards to members who post resting orders near the reference price, even when the orders are not filled. Matt's sports models could set quote prices, so income would come from rewards plus any model edge, minus adverse selection.",
+      "hypothesis": "Reward income on Matt's chosen markets exceeds losses from being picked off by better-informed traders.",
+      "contrarian_angle": "The usual view is that betting income is capped because sportsbooks limit winners. An exchange paying for liquidity inverts that: it pays you to be in the book, and regulated exchanges are said not to be able to exclude winners.",
+      "kill_test": "A two-week paper simulation using public order-book data shows estimated adverse-selection losses above estimated rewards.",
+      "first_experiment": {
+        "description": "Paper-simulate quoting on 10 sports markets for two weeks using Matt's model prices and public order-book snapshots. No orders placed.",
+        "cost_usd": 0,
+        "hours": 6,
+        "success_metric": "Simulated rewards minus simulated pick-off losses positive in at least 7 of 10 markets"
+      },
+      "estimates_basis": "Base case $5K a year is a placeholder. No order-book or reward-share data has been collected. Capital is the margin needed to rest orders.",
+      "inputs": {
+        "net_income_low_usd": -5000,
+        "net_income_base_usd": 5000,
+        "net_income_high_usd": 30000,
+        "demand_signal": 2,
+        "capital_usd": 5000,
+        "hours_per_week": 3,
+        "automation": 4,
+        "months_to_first_revenue": 1,
+        "scalability": 3,
+        "competition": 2,
+        "max_loss_usd": 5000,
+        "p_success": 0.25,
+        "setup_hours": 40,
+        "ongoing_cost_usd_per_year": 0,
+        "downside_flags": [
+          "adverse selection against professional market makers",
+          "program terms can change or end at any time"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "kalshi-liquidity-rewards#e1",
+          "url": "https://help.kalshi.com/en/articles/13823851-liquidity-incentive-program",
+          "kind": "pricing",
+          "claim": "Kalshi's liquidity incentive program rewards resting orders that improve liquidity, even if unfilled, at $1-$1,000 per market per day; most regular US members are eligible."
+        },
+        {
+          "id": "kalshi-liquidity-rewards#e2",
+          "url": "https://casinobeats.com/2026/05/19/kalshi-commits-support-to-problem-gambling-amid-accusations-it-is-limiting-winning-users/",
+          "kind": "context",
+          "claim": "CFTC chair Michael Selig stated that derivative markets are not permitted to exclude winners, unlike sportsbooks."
+        }
+      ]
+    },
+    {
+      "key": "sports-model-edge-audit",
+      "title": "Prove or disprove the edge in Matt's existing sports models",
+      "category": "financial_quant_research",
+      "summary": "Matt's betting models may or may not have a durable edge. Closing-line value on an out-of-sample window is the fastest honest test, and the engine already has the audit script.",
+      "hypothesis": "Matt's models beat the closing line on average over 500+ out-of-sample bets.",
+      "kill_test": "Mean CLV 95% interval includes or sits below zero on 500+ out-of-sample bets.",
+      "first_experiment": {
+        "description": "Matt exports his bet log; run python -m engine clv-audit with a holdout date set before looking at results.",
+        "cost_usd": 0,
+        "hours": 2,
+        "success_metric": "Verdict edge_supported or clv_positive_roi_unproven"
+      },
+      "estimates_basis": "No data yet. Income inputs are deliberately wide placeholders and demand_signal is 1 until the audit runs. Neither a $6K cap nor profitability is assumed.",
+      "inputs": {
+        "net_income_low_usd": -5000,
+        "net_income_base_usd": 3000,
+        "net_income_high_usd": 40000,
+        "demand_signal": 1,
+        "capital_usd": 0,
+        "hours_per_week": 3,
+        "automation": 4,
+        "months_to_first_revenue": 1,
+        "scalability": 3,
+        "competition": 2,
+        "max_loss_usd": 5000,
+        "p_success": 0.2,
+        "setup_hours": 10,
+        "ongoing_cost_usd_per_year": 0,
+        "downside_flags": [
+          "sportsbook account limits if edge is real"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "sports-model-edge-audit#e1",
+          "url": "https://casinobeats.com/2026/05/19/kalshi-commits-support-to-problem-gambling-amid-accusations-it-is-limiting-winning-users/",
+          "kind": "context",
+          "claim": "Reports allege Kalshi market makers can identify and limit consistently profitable users; Kalshi denies there is a house."
+        }
+      ]
+    },
+    {
+      "key": "openfema-hazard-briefs",
+      "title": "Automated county hazard-history briefs from OpenFEMA data",
+      "category": "public_datasets",
+      "summary": "OpenFEMA publishes disaster declarations and related datasets free, with no registration. A script could generate a county-level hazard history brief for business continuity plans, insurance agents or HMP proposals.",
+      "hypothesis": "Small businesses, brokers or planners will pay $20-$50 per brief or use it as a paid add-on, or it works as a lead magnet for the HMP lane.",
+      "kill_test": "No one in 3 target groups (BC consultants, insurance agents, small-county emergency managers) says they would pay for it.",
+      "first_experiment": {
+        "description": "Build one sample brief for Matt's own county from OpenFEMA and show it to 5 contacts Matt chooses.",
+        "cost_usd": 0,
+        "hours": 6,
+        "success_metric": "2 of 5 say they would pay or want it for a proposal"
+      },
+      "estimates_basis": "Base case $3K a year is a guess with no demand evidence yet; the dataset's availability is the only verified fact.",
+      "inputs": {
+        "net_income_low_usd": 0,
+        "net_income_base_usd": 3000,
+        "net_income_high_usd": 20000,
+        "demand_signal": 1,
+        "capital_usd": 0,
+        "hours_per_week": 2,
+        "automation": 5,
+        "months_to_first_revenue": 4,
+        "scalability": 5,
+        "competition": 3,
+        "max_loss_usd": 100,
+        "p_success": 0.1,
+        "setup_hours": 30,
+        "ongoing_cost_usd_per_year": 0
+      },
+      "evidence": [
+        {
+          "id": "openfema-hazard-briefs#e1",
+          "url": "https://fema.gov/about/openfema/developer-resources",
+          "kind": "context",
+          "claim": "The OpenFEMA API is free of charge and does not currently require user registration."
+        }
+      ]
+    },
+    {
+      "key": "ciso-assistant-bcm-services",
+      "title": "Implementation services for open-source CISO Assistant's BCM and DORA modules",
+      "category": "open_source_commercial",
+      "summary": "CISO Assistant is an AGPL open-source GRC platform with ISO 22301 and DORA frameworks and a commercial edition. Small firms that adopt the free version need someone to set up business continuity and resilience content.",
+      "hypothesis": "Adopters of the community edition will pay for BC/op-res configuration and content, and the vendor would refer such work.",
+      "kill_test": "The vendor has no partner program and community forums show no requests for paid implementation help.",
+      "first_experiment": {
+        "description": "Review the project's issues, discussions and partner pages for implementation demand. No contact.",
+        "cost_usd": 0,
+        "hours": 3,
+        "success_metric": "Evidence of a partner program or 5+ recent requests for help with BCM/DORA setup"
+      },
+      "estimates_basis": "Base case $10K is a guess; there is no demand evidence yet beyond the project's popularity.",
+      "inputs": {
+        "net_income_low_usd": 0,
+        "net_income_base_usd": 10000,
+        "net_income_high_usd": 40000,
+        "demand_signal": 2,
+        "capital_usd": 0,
+        "hours_per_week": 4,
+        "automation": 2,
+        "months_to_first_revenue": 6,
+        "scalability": 2,
+        "competition": 3,
+        "max_loss_usd": 0,
+        "p_success": 0.15,
+        "setup_hours": 20,
+        "ongoing_cost_usd_per_year": 0
+      },
+      "evidence": [
+        {
+          "id": "ciso-assistant-bcm-services#e1",
+          "url": "https://www.Github.com/intuitem/ciso-assistant-community",
+          "kind": "context",
+          "claim": "CISO Assistant Community is AGPL v3, includes ISO 22301:2019 and DORA frameworks, has a commercial Pro and Enterprise edition, and shows about 4.5k GitHub stars."
+        }
+      ]
+    },
+    {
+      "key": "ai-dependency-continuity",
+      "title": "Fixed-fee AI-dependency continuity assessments",
+      "category": "emerging_ai_business",
+      "summary": "Companies now run workflows on a few AI vendors. A productized assessment maps those dependencies, tests fallbacks and writes outage runbooks, which is Matt's discipline applied to a new failure mode.",
+      "hypothesis": "Regulated SMBs and regional institutions will pay a fixed fee of $3K-$7.5K for an AI-dependency continuity assessment.",
+      "contrarian_angle": "Almost everyone sells AI adoption. Very few sell planning for when AI fails, and third-party guidance already asks firms to plan for an impaired provider.",
+      "kill_test": "Of 10 risk or IT leaders asked, none rates AI vendor outage as a top-10 continuity concern.",
+      "first_experiment": {
+        "description": "Draft a one-page offer and a 20-question assessment template for Matt's review. No outreach.",
+        "cost_usd": 0,
+        "hours": 5,
+        "success_metric": "Matt approves outreach; 2 of 10 contacts ask for a proposal"
+      },
+      "estimates_basis": "Base case: 3 assessments a year at about $5K, net of self-employment tax. Pricing is an assumption, not verified.",
+      "inputs": {
+        "net_income_low_usd": 0,
+        "net_income_base_usd": 15000,
+        "net_income_high_usd": 60000,
+        "demand_signal": 2,
+        "capital_usd": 0,
+        "hours_per_week": 4,
+        "automation": 3,
+        "months_to_first_revenue": 5,
+        "scalability": 3,
+        "competition": 3,
+        "max_loss_usd": 500,
+        "p_success": 0.15,
+        "setup_hours": 30,
+        "ongoing_cost_usd_per_year": 0,
+        "downside_flags": [
+          "employment contract: outside-work clause"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "ai-dependency-continuity#e1",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2023-06-09/html/2023-12340.htm",
+          "kind": "regulation",
+          "claim": "Interagency third-party guidance says it is important to assess options if a third party's ability to perform the activity is impaired."
+        }
+      ]
+    },
+    {
+      "key": "bc-exam-prep-course",
+      "title": "Self-paced business continuity certification prep with a practice-question bank",
+      "category": "digital_products",
+      "summary": "Candidates for BC and risk certifications pay for prep. A self-paced course plus an AI-assisted question bank, written by a practitioner, could sell with little ongoing time.",
+      "hypothesis": "Enough candidates buy a lower-priced self-paced alternative to live bootcamps.",
+      "kill_test": "Search and forum research shows fewer than 50 monthly searches for BC certification prep, or certification bodies prohibit third-party prep that references their content.",
+      "first_experiment": {
+        "description": "Check certification bodies' rules on third-party prep and estimate search demand with free tools.",
+        "cost_usd": 0,
+        "hours": 3,
+        "success_metric": "Third-party prep allowed and clear evidence of steady demand"
+      },
+      "estimates_basis": "Base case: about 40 sales a year at $200. Volume is a guess; pricing anchored loosely on a comparable live risk exam prep.",
+      "inputs": {
+        "net_income_low_usd": 0,
+        "net_income_base_usd": 8000,
+        "net_income_high_usd": 30000,
+        "demand_signal": 2,
+        "capital_usd": 300,
+        "hours_per_week": 2,
+        "automation": 4,
+        "months_to_first_revenue": 4,
+        "scalability": 5,
+        "competition": 3,
+        "max_loss_usd": 500,
+        "p_success": 0.2,
+        "setup_hours": 80,
+        "ongoing_cost_usd_per_year": 0,
+        "downside_flags": [
+          "certification body content and trademark rules"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "bc-exam-prep-course#e1",
+          "url": "https://rims.org/education/online-learning/virtual-workshops/all-rims-crmp-prep/cbcp-bootcamp",
+          "kind": "pricing",
+          "claim": "RIMS lists RIMS-CRMP exam prep at $1,260 for members and $1,665 for non-members."
+        }
+      ]
+    },
+    {
+      "key": "golf-ai-swing-app",
+      "title": "AI swing-analysis subscription app for the golf audience",
+      "category": "digital_products",
+      "summary": "An AI swing-analysis app sold to Matt's existing golf-content audience on a monthly subscription.",
+      "hypothesis": "Matt's audience converts to a paid app despite many existing AI swing apps.",
+      "kill_test": "Fewer than 2% of an audience survey says they would pay $10+ a month, or the category has 20+ comparable apps.",
+      "first_experiment": {
+        "description": "Count comparable AI swing apps and their prices in the App Store; survey Matt's audience once Matt approves.",
+        "cost_usd": 0,
+        "hours": 3,
+        "success_metric": "Clear differentiation and 2%+ stated willingness to pay"
+      },
+      "estimates_basis": "Base case $5K a year is a guess. Building and maintaining a video-analysis app has real cost and effort.",
+      "inputs": {
+        "net_income_low_usd": 0,
+        "net_income_base_usd": 5000,
+        "net_income_high_usd": 50000,
+        "demand_signal": 2,
+        "capital_usd": 3000,
+        "hours_per_week": 6,
+        "automation": 3,
+        "months_to_first_revenue": 6,
+        "scalability": 5,
+        "competition": 1,
+        "max_loss_usd": 3000,
+        "p_success": 0.05,
+        "setup_hours": 150,
+        "ongoing_cost_usd_per_year": 0
+      },
+      "evidence": [
+        {
+          "id": "golf-ai-swing-app#e1",
+          "url": "https://adapty.io/paywall-library/swing-coach/",
+          "kind": "competition",
+          "claim": "'Swing Coach - Golf' charges $14.99 a month or $119.99 a year, one of many AI swing-analysis apps."
+        }
+      ]
+    },
+    {
+      "key": "sportsbook-promo-extraction",
+      "title": "Matched betting of sportsbook promotions",
+      "category": "market_inefficiency",
+      "summary": "Hedging sportsbook bonus offers to lock in their value is a known low-risk return in many markets.",
+      "hypothesis": "Remaining promotional value across Matt's legal sportsbooks is worth a few thousand dollars a year after hedging costs.",
+      "kill_test": "Sportsbook terms prohibit it and enforce by closing accounts.",
+      "first_experiment": {
+        "description": "Read the terms for each sportsbook Matt uses. No bets.",
+        "cost_usd": 0,
+        "hours": 2,
+        "success_metric": "Terms allow it"
+      },
+      "estimates_basis": "Base case $3K from one-time and recurring promos; a guess.",
+      "inputs": {
+        "net_income_low_usd": 0,
+        "net_income_base_usd": 3000,
+        "net_income_high_usd": 8000,
+        "demand_signal": 2,
+        "capital_usd": 2000,
+        "hours_per_week": 4,
+        "automation": 2,
+        "months_to_first_revenue": 1,
+        "scalability": 1,
+        "competition": 2,
+        "max_loss_usd": 2000,
+        "p_success": 0.4,
+        "setup_hours": 10,
+        "ongoing_cost_usd_per_year": 0,
+        "downside_flags": [
+          "terms of service: bonus abuse clause",
+          "account closure would also end the betting-model lane"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "sportsbook-promo-extraction#e1",
+          "url": "https://sportsbook.draftkings.com/legal/nj-terms-of-use",
+          "kind": "regulation",
+          "claim": "DraftKings' terms list 'any type of bonus abuse' as prohibited and allow it to void wagers or suspend or terminate accounts."
+        }
+      ]
+    }
+  ]
+}

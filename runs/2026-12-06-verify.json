@@ -1,0 +1,326 @@
+{
+  "run_id": "2026-12-06-verify",
+  "started_at": "2026-12-06T01:33:01Z",
+  "model": "claude-opus-5-5 (Verifier subagent)",
+  "verifies_run": "2026-12-06-scout",
+  "cost": {
+    "cash_usd": 0,
+    "basis": "included in existing Claude plan"
+  },
+  "checks": [
+    {
+      "opportunity": "local-hazard-mitigation-planning",
+      "evidence_id": "local-hazard-mitigation-planning#e1",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "A local jurisdiction must review and revise its plan to reflect changes in development, ... and resubmit it for approval within 5 years in order to continue to be eligible for mitigation project grant funding. | A local government must have a mitigation plan approved pursuant to this section in order to receive HMGP project grants.",
+      "supports_claim": "yes",
+      "tier": "B",
+      "notes": "Regulation text (44 CFR 201.6(a)(1), (d)(3)) via ecfr.io mirror; matches claim."
+    },
+    {
+      "opportunity": "local-hazard-mitigation-planning",
+      "evidence_id": "local-hazard-mitigation-planning#e2",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "Riverside County [CA] ... RFP #EMARC-00038 ... $500,000 - $2,000,000 ... from July 1st, 2026 through May 31st, 2028",
+      "supports_claim": "yes",
+      "tier": "C",
+      "notes": "Procurement aggregator (HigherGov), not the county's own page. Status shows 'Past Due' (due Feb. 11, 2026): opportunity closed. Value is an aggregator estimate and the scope is a prime contract far larger than an individual could bid."
+    },
+    {
+      "opportunity": "local-hazard-mitigation-planning",
+      "evidence_id": "local-hazard-mitigation-planning#e3",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "RFP-211-25 ... Consultant Services – County Hazard Mitigation Plan Update ... 11/03/2025 2:00 pm",
+      "supports_claim": "yes",
+      "tier": "B",
+      "notes": "Official county bid page. Closed ('The due date for this bidding opportunity has passed'); no budget or award amount stated."
+    },
+    {
+      "opportunity": "expert-network-calls",
+      "evidence_id": "expert-network-calls#e1",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "most expert consultations pay somewhere between $100 and $500 an hour | Senior or highly specialised experts: $300–$800 per hour",
+      "supports_claim": "yes",
+      "tier": "C",
+      "notes": "Vendor blog from an expert network; self-interested source. Says nothing about call volume for BC/op-res or betting analytics, which drives the income estimate."
+    },
+    {
+      "opportunity": "fractional-operational-resilience",
+      "evidence_id": "fractional-operational-resilience#e1",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "It is important to assess options to employ if the third party's ability to perform the activity is impaired",
+      "supports_claim": "partial",
+      "tier": "B",
+      "notes": "Primary regulatory text (Fed/FDIC/OCC Interagency Guidance on Third-Party Relationships, 88 FR 37920). Supports the stated regulatory expectation but is not evidence that small institutions buy fractional resilience help."
+    },
+    {
+      "opportunity": "fractional-operational-resilience",
+      "evidence_id": "fractional-operational-resilience#e2",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "Head of Operational Resilience Management ... USD $200,000.00 - 250,000.00 per year",
+      "supports_claim": "partial",
+      "tier": "B",
+      "notes": "Live job posting, employer unnamed ('the bank'), NYC in-person. Figures match, but it is a full-time head role requiring 10+ years infosec, not evidence of demand or rates for fractional work."
+    },
+    {
+      "opportunity": "senior-resilience-role",
+      "evidence_id": "senior-resilience-role#e1",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "Head of Operational Resilience Management ... USD $200,000.00 - 250,000.00 per year (at least 10 years in information security or a related field)",
+      "supports_claim": "yes",
+      "tier": "B",
+      "notes": "Live posting, employer unnamed, NYC in-person, minimum 11+ years total. Matches claim; one posting, likely out of reach on the infosec requirement."
+    },
+    {
+      "opportunity": "senior-resilience-role",
+      "evidence_id": "senior-resilience-role#e2",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "Business Continuity Planners ... $83,050 ... $150,010 ... 2025 wage data",
+      "supports_claim": "yes",
+      "tier": "B",
+      "notes": "BLS via O*NET. Note: the $175K target is above the national 90th percentile for the occupation, which cuts against the hypothesis."
+    },
+    {
+      "opportunity": "senior-resilience-role",
+      "evidence_id": "senior-resilience-role#e3",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "Operational Resilience Manager ... BMO ... Toronto, ON, CAN ... $69,000.00 - $129,000.00",
+      "supports_claim": "partial",
+      "tier": "C",
+      "notes": "Aggregator. Posting removed Jun 30, 2026 ('Sorry, this job was removed'); currency not stated on page (CAD inferred). Stale context only."
+    },
+    {
+      "opportunity": "kalshi-liquidity-rewards",
+      "evidence_id": "kalshi-liquidity-rewards#e1",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "The Liquidity Incentive Program rewards you for placing resting orders that improve market liquidity. ... even if your orders don't get filled ... Daily rewards: $1-$1,000 per market, per day ... Most regular U.S. Kalshi members",
+      "supports_claim": "yes",
+      "tier": "B",
+      "notes": "Official Kalshi help page. CRITICAL: page also states 'Program end: January 1, 2027' (26 days from today) and Kalshi 'can end or modify the program at any time.'"
+    },
+    {
+      "opportunity": "kalshi-liquidity-rewards",
+      "evidence_id": "kalshi-liquidity-rewards#e2",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "Standard sportsbooks and casinos provide entertainment and possess considerable power to exclude winners. ... In derivative markets, that is not permissible,",
+      "supports_claim": "yes",
+      "tier": "C",
+      "notes": "News article quoting the CFTC chair. Same article reports allegations that Kalshi helps market makers identify winning users, which weakens the 'cannot exclude winners' angle in practice."
+    },
+    {
+      "opportunity": "sports-model-edge-audit",
+      "evidence_id": "sports-model-edge-audit#e1",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "Kalish alleges that Kalshi helps market makers identify winning users | Kalshi is an exchange. It's peer-to-peer and there is no house.",
+      "supports_claim": "partial",
+      "tier": "C",
+      "notes": "Article says Kalshi helps market makers identify winning users; it does not say market makers 'limit' them as the claim states. Context only; no bearing on whether Matt's models have edge."
+    },
+    {
+      "opportunity": "openfema-hazard-briefs",
+      "evidence_id": "openfema-hazard-briefs#e1",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "The API is free of charge and does not currently have user registration requirements.",
+      "supports_claim": "yes",
+      "tier": "B",
+      "notes": "Official FEMA page. Confirms data availability only; no demand evidence."
+    },
+    {
+      "opportunity": "ciso-assistant-bcm-services",
+      "evidence_id": "ciso-assistant-bcm-services#e1",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "AGPL-3.0 licenses found ... 4.5k ... ISO 22301:2019 outline - Business continuity management systems ... DORA (Act, RTS, ITS and GL) ... the commercial edition of CISO Assistant (Pro and Enterprise Editions)",
+      "supports_claim": "yes",
+      "tier": "B",
+      "notes": "Project's own GitHub repo (URL fetched with odd 'Github' casing; resolved). No partner or integrator program found on the page, which is half of the Scout's own kill test."
+    },
+    {
+      "opportunity": "ai-dependency-continuity",
+      "evidence_id": "ai-dependency-continuity#e1",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "It is important to assess options to employ if the third party's ability to perform the activity is impaired",
+      "supports_claim": "yes",
+      "tier": "B",
+      "notes": "Primary regulatory text; supports the claim as worded. It is a general third-party expectation, not AI-specific and not evidence anyone pays for an AI-dependency assessment."
+    },
+    {
+      "opportunity": "bc-exam-prep-course",
+      "evidence_id": "bc-exam-prep-course#e1",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "RIMS-CRMP Exam Prep with RIMS Rocky Mountain Chapter ... Member: $1,260 ... Non-Member: $1,665",
+      "supports_claim": "partial",
+      "tier": "B",
+      "notes": "Prices match the claim, but the URL slug says 'cbcp-bootcamp' while the page is a generic 'Live Virtual Workshops' listing and shows no CBCP bootcamp. RIMS-CRMP is a risk-management credential, not a business continuity one, and it is a live chapter workshop (Feb 17, 2027), not a self-paced product. Weak anchor for BC prep pricing or demand."
+    },
+    {
+      "opportunity": "golf-ai-swing-app",
+      "evidence_id": "golf-ai-swing-app#e1",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "Swing Coach - Golf ... Golf Swing Analysis & Practice ... Monthly $14.99 ... Annual $119.99",
+      "supports_claim": "yes",
+      "tier": "C",
+      "notes": "Paywall-library aggregator. Confirms one competitor's pricing; does not show the claimed 'many' apps, but competition is the point of the claim."
+    },
+    {
+      "opportunity": "sportsbook-promo-extraction",
+      "evidence_id": "sportsbook-promo-extraction#e1",
+      "fetched": true,
+      "retrieved_at": "2026-12-06T01:33:01Z",
+      "quote_found": "Any type of bonus abuse, abuse of the refer-a-friend program, or abuse of any other offers or promotions; ... void wager(s), suspend or terminate your Account",
+      "supports_claim": "yes",
+      "tier": "B",
+      "notes": "Official DraftKings NJ terms. Confirms the claim, which is evidence against the opportunity."
+    }
+  ],
+  "assessments": [
+    {
+      "opportunity": "local-hazard-mitigation-planning",
+      "recommended_stage": "research_candidate",
+      "challenges": "The demand is real and recurring, but both RFPs found are closed prime contracts aimed at planning firms; the Riverside scope ($500K-$2M) is far beyond an individual bidder, and nothing yet shows primes subcontract the risk-assessment work or that small jurisdictions award to individuals. Public bids also usually require insurance, references and a firm entity, and procurement cycles are long, so first revenue in 9 months is optimistic for someone working full-time elsewhere.",
+      "adjusted_inputs": {
+        "demand_signal": 3,
+        "net_income_base_usd": 15000,
+        "months_to_first_revenue": 12,
+        "p_success": 0.15
+      },
+      "adjustment_reason": "Verified signals show demand for prime contractors, not for the subcontract route the hypothesis needs (demand 4->3). The $30K base is a self-described guess with no award data; halved until the award-data experiment runs. Public procurement cycles justify 12 months to first revenue.",
+      "reject": null
+    },
+    {
+      "opportunity": "expert-network-calls",
+      "recommended_stage": "research_candidate",
+      "challenges": "The only evidence is an expert network's own blog on hourly rates; nothing shows how many calls a BC/op-res analyst or an amateur sports-betting modeller actually gets, and many registered experts receive few or none. Networks' compliance screens also bar discussing a current employer, which removes Matt's most marketable knowledge.",
+      "adjusted_inputs": {
+        "net_income_base_usd": 3000,
+        "p_success": 0.3
+      },
+      "adjustment_reason": "Rate range is verified (tier C) but call volume of 20/year is unsupported; base lowered to ~10 calls and p_success reduced.",
+      "reject": null
+    },
+    {
+      "opportunity": "fractional-operational-resilience",
+      "recommended_stage": "research_candidate",
+      "challenges": "Evidence shows regulators expect resilience work and that large banks pay full-time heads well, but nothing shows small institutions buy fractional resilience leads or at $150/hour; many use their core-processor vendor, a CPA/consulting firm or an existing risk officer instead. It also carries the highest employment-contract and conflict risk of the list while Matt is employed in the same field, and 6 hours a week on top of a full-time role is not limited effort.",
+      "adjusted_inputs": {
+        "demand_signal": 2,
+        "net_income_base_usd": 20000,
+        "p_success": 0.2
+      },
+      "adjustment_reason": "Both sources are only partial support: neither evidences demand for fractional work (demand 3->2). Rate and retainer are unverified assumptions.",
+      "reject": null
+    },
+    {
+      "opportunity": "senior-resilience-role",
+      "recommended_stage": "research_candidate",
+      "challenges": "BLS puts the national 90th percentile for business continuity planners at $150,010, below the $175K target, and the only qualifying-pay posting found requires 10+ years of information security and is in-person NYC; the Canadian posting was removed. The path is plausible in large financial institutions but rests on one posting, so the 30-posting sample is the real test.",
+      "adjusted_inputs": {
+        "p_success": 0.25
+      },
+      "adjustment_reason": "Primary wage data places $175K above the occupation's 90th percentile; only one posting supports the pay level and its requirements may exclude Matt.",
+      "reject": null
+    },
+    {
+      "opportunity": "kalshi-liquidity-rewards",
+      "recommended_stage": "speculative",
+      "challenges": "The official program page states 'Program end: January 1, 2027', 26 days from today, and Kalshi can end or modify it at any time; the two-week paper simulation plus 40 setup hours would leave almost no live reward window, and $5K of margin would be exposed to adverse selection against professional market makers for rewards that may stop. The same news source that quotes the CFTC chair also reports allegations that Kalshi helps market makers identify winning users.",
+      "adjusted_inputs": {
+        "p_success": 0.05,
+        "net_income_base_usd": 0
+      },
+      "adjustment_reason": "Reward income, the core of the hypothesis, is scheduled to end January 1, 2027.",
+      "reject": {
+        "reason": "negative_expected_value",
+        "note": "The reward program this idea depends on ends January 1, 2027 per Kalshi's own page, before the paper test and setup could finish; remaining reward value cannot justify $5K margin at risk and 40 setup hours. Re-open only if Kalshi announces a successor or extension (check the help page in January 2027)."
+      }
+    },
+    {
+      "opportunity": "sports-model-edge-audit",
+      "recommended_stage": "research_candidate",
+      "challenges": "There is no evidence yet either way: the only cited source is context about Kalshi, not about Matt's models. CLV is a proxy and can be noisy or biased by which closing line is used; even a proven edge is typically capped by sportsbook limits, so the audit's value is in deciding whether any betting lane deserves time, not income in itself.",
+      "adjusted_inputs": {},
+      "adjustment_reason": "",
+      "reject": null
+    },
+    {
+      "opportunity": "openfema-hazard-briefs",
+      "recommended_stage": "speculative",
+      "challenges": "Free public tools already present county hazard histories and risk scores (FEMA's National Risk Index and every county's own published hazard mitigation plan), so a paid brief competes with free, authoritative sources. Demand evidence is zero beyond data availability.",
+      "adjusted_inputs": {
+        "competition": 2
+      },
+      "adjustment_reason": "Free government alternatives cover much of the same content; competition lowered from 3 to 2.",
+      "reject": null
+    },
+    {
+      "opportunity": "ciso-assistant-bcm-services",
+      "recommended_stage": "speculative",
+      "challenges": "The repo confirms the frameworks and a commercial edition but shows no partner or integrator program, which is half the Scout's own kill test; the vendor sells its own Pro/Enterprise editions and likely its own services. GitHub stars are not paying demand.",
+      "adjusted_inputs": {
+        "demand_signal": 1
+      },
+      "adjustment_reason": "Only project popularity is verified; no signal of paid implementation demand (2->1).",
+      "reject": null
+    },
+    {
+      "opportunity": "ai-dependency-continuity",
+      "recommended_stage": "speculative",
+      "challenges": "The single source is general third-party guidance, not evidence that anyone buys an AI-specific continuity assessment; most firms fold AI vendors into existing third-party risk and BC programs or buy from established consultancies. Fixed-fee pricing of $3K-$7.5K is assumed, not observed.",
+      "adjusted_inputs": {
+        "demand_signal": 1,
+        "net_income_base_usd": 10000
+      },
+      "adjustment_reason": "Evidence is regulatory context only (model reasoning for demand); base lowered to 2 assessments a year.",
+      "reject": null
+    },
+    {
+      "opportunity": "bc-exam-prep-course",
+      "recommended_stage": "speculative",
+      "challenges": "The only pricing anchor is a live RIMS-CRMP workshop, a different (risk management) credential, on a page whose URL implies a CBCP bootcamp that the page does not show. Neither BC certification demand volume nor DRI/BCI rules on third-party prep are verified, and an 80-hour build against an unknown audience is a real time cost.",
+      "adjusted_inputs": {
+        "demand_signal": 1,
+        "net_income_base_usd": 4000
+      },
+      "adjustment_reason": "Evidence is partial and about a different credential; sales volume of 40/year unsupported.",
+      "reject": null
+    },
+    {
+      "opportunity": "golf-ai-swing-app",
+      "recommended_stage": "speculative",
+      "challenges": "Crowded category with funded apps at $14.99/month, a 150-hour build, $3K capital and 6 hours a week, against the Scout's own 5% success estimate; the size and engagement of Matt's golf audience is not evidenced anywhere. Expected value is negative and it fails the low-downside, limited-effort mandate.",
+      "adjusted_inputs": {},
+      "adjustment_reason": "",
+      "reject": {
+        "reason": "negative_expected_value",
+        "note": "p_success 0.05 x $5K base (~$250/yr expected) against $3K capital, 150 setup hours and 6 h/week; competitor pricing confirms a crowded category. Re-open only with evidence of an engaged audience and a clear differentiator."
+      }
+    },
+    {
+      "opportunity": "sportsbook-promo-extraction",
+      "recommended_stage": "speculative",
+      "challenges": "DraftKings' own terms prohibit 'any type of bonus abuse' and allow voiding wagers and terminating accounts, and the Scout notes that a closure would also end the betting-model lane. The upside is a few thousand dollars at most and largely one-time.",
+      "adjusted_inputs": {},
+      "adjustment_reason": "",
+      "reject": {
+        "reason": "terms_of_service_risk",
+        "note": "Official DraftKings NJ terms prohibit bonus abuse with voided wagers and account termination as remedies; the downside (losing accounts needed for the model lane) outweighs a ~$3K upside."
+      }
+    }
+  ]
+}
