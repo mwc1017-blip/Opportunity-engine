@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from urllib.parse import urlparse
 
-from .scoring import missing_inputs, score
+from .scoring import evidence_level, gates, missing_inputs
 
 STAGES = ["speculative", "research_candidate", "validated", "execution_ready"]
 TERMINAL = {"rejected"}
@@ -42,15 +42,28 @@ def fold(events: list[dict]) -> dict:
                 decisions=[],
                 experiments=[],
                 assessments=[],
+                classification={},
+                blind_estimates=[],
             )
             st["opps"][p["key"]] = o
         elif t == "evidence.added":
             o = st["opps"][p["opportunity"]]
             e = dict(p, domain=domain_of(p["url"]), added_by_run=ev["run_id"], check=None)
+            e.setdefault("origin", ev["actor"] if ev["actor"] in ("scout", "verifier") else "scout")
             o["evidence"][p["id"]] = e
         elif t == "evidence.checked":
             o = st["opps"][p["opportunity"]]
             o["evidence"][p["evidence_id"]]["check"] = dict(p, run_id=ev["run_id"], ts=ev["ts"])
+        elif t == "opportunity.annotated":
+            o = st["opps"][p["opportunity"]]
+            for f in ("track", "income_type", "legality_status", "legality_note"):
+                if f in p:
+                    o["classification"][f] = p[f]
+            if p.get("first_experiment"):
+                o["first_experiment"] = p["first_experiment"]
+            o.setdefault("annotations", []).append(dict(p, actor=ev["actor"], run_id=ev["run_id"], ts=ev["ts"]))
+        elif t == "estimate.blind":
+            st["opps"][p["opportunity"]]["blind_estimates"].append(dict(p, run_id=ev["run_id"], ts=ev["ts"]))
         elif t == "inputs.adjusted":
             o = st["opps"][p["opportunity"]]
             o["inputs"] = dict(o["inputs"], **p["changes"])
@@ -102,22 +115,28 @@ def verified_evidence(opp: dict) -> list[dict]:
 
 
 def eligible_stage(opp: dict, cfg: dict) -> str:
-    """Highest stage the evidence supports automatically. execution_ready always needs a human."""
-    gates = cfg["stage_gates"]
+    """Highest stage the evidence and gates support automatically. execution_ready always needs a human."""
+    sg = cfg["stage_gates"]
+    ev = evidence_list(opp)
     ver = verified_evidence(opp)
-    stage = "speculative"
-    rc = gates["research_candidate"]
-    if len(ver) >= rc["min_verified_evidence"] and not missing_inputs(opp["inputs"]):
-        stage = "research_candidate"
-    else:
-        return stage
-    v = gates["validated"]
+    g = gates(opp, ev, cfg)
+    if not g["qualified"]:
+        return "speculative"
+    rc = sg["research_candidate"]
+    if len(ver) < rc["min_verified_evidence"] or missing_inputs(opp["inputs"]) or (rc.get("requires_experiment") and not g["experiment"]["pass"]):
+        return "speculative"
+    if (opp.get("classification") or {}).get("legality_status", "needs_review") != "clear":
+        return "research_candidate"
+    v = sg["validated"]
     domains = {e["domain"] for e in ver}
     has_demand = any(e.get("kind") in ("demand", "edge") and e["check"].get("supports_claim") == "yes" for e in ver)
-    conf = score(opp["inputs"], evidence_list(opp), cfg).get("criteria", {}).get("confidence", 1)
-    if len(ver) >= v["min_verified_evidence"] and len(domains) >= v["min_distinct_domains"] and (has_demand or not v["requires_demand_or_edge_evidence"]) and conf >= v["min_confidence"]:
-        stage = "validated"
-    return stage
+    independent = any(e.get("origin") == "verifier" for e in ver)
+    if (len(ver) >= v["min_verified_evidence"] and len(domains) >= v["min_distinct_domains"]
+            and (has_demand or not v["requires_demand_or_edge_evidence"])
+            and (independent or not v.get("requires_independent_source"))
+            and evidence_level(ev) >= v["min_evidence_level"]):
+        return "validated"
+    return "research_candidate"
 
 
 def lower_stage(a: str, b: str) -> str:

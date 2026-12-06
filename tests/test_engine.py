@@ -10,22 +10,23 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 
-def fixture_opp(key="test-opp", **inputs):
+def fixture_opp(key="test-opp", title=None, **inputs):
     base = {
-        "net_income_low_usd": 5000, "net_income_base_usd": 30000, "net_income_high_usd": 80000,
-        "demand_signal": 3, "capital_usd": 0, "hours_per_week": 3, "automation": 3,
-        "months_to_first_revenue": 2, "scalability": 3, "competition": 3, "max_loss_usd": 50,
-        "p_success": 0.3, "setup_hours": 20,
+        "income_conservative_usd": 5000, "income_base_usd": 30000, "income_upside_usd": 80000,
+        "operating_cost_usd_per_year": 0, "capital_usd": 0, "setup_hours": 20, "maintenance_hours_per_month": 12,
+        "automation": 3, "scalability": 3, "months_to_first_revenue": 2, "max_loss_usd": 50,
+        "support": {"income": [f"{key}#e2"], "hours": "assumption"},
     }
     base.update(inputs)
     return {
-        "key": key, "title": key.replace("-", " ").title(), "category": "consulting",
-        "summary": "s", "hypothesis": "h", "kill_test": "k", "estimates_basis": "b",
-        "first_experiment": {"description": "d", "cost_usd": 0, "hours": 2, "success_metric": "m"},
+        "key": key, "title": title or key.replace("-", " ").title(), "category": "consulting",
+        "track": "A", "income_type": "active", "legality_status": "clear",
+        "summary": f"summary about {key}", "hypothesis": "h", "kill_test": "k", "estimates_basis": "b",
+        "first_experiment": {"description": "d", "cost_usd": 0, "hours": 2, "success_metric": "m", "kill_threshold": "kt"},
         "inputs": base,
         "evidence": [
-            {"id": f"{key}#e1", "url": "https://www.sam.gov/opp/1", "kind": "demand", "claim": "RFPs exist"},
-            {"id": f"{key}#e2", "url": "https://www.bls.gov/x", "kind": "pricing", "claim": "wages"},
+            {"id": f"{key}#e1", "url": f"https://www.sam.gov/opp/{key}", "kind": "demand", "claim": "RFPs exist"},
+            {"id": f"{key}#e2", "url": f"https://www.bls.gov/{key}", "kind": "pricing", "claim": "wages"},
         ],
     }
 
@@ -61,41 +62,81 @@ class Base(unittest.TestCase):
 
 
 class TestScoring(Base):
-    def test_thresholds(self):
-        s = self.scoring.score(fixture_opp()["inputs"], [], self.cfg)
+    def ev(self, verified=True, origin="scout", kind="demand", domain="a.com", tier="B", eid="test-opp#e2"):
+        return {"id": eid, "domain": domain, "kind": kind, "origin": origin,
+                "check": {"verified": verified, "supports_claim": "yes", "tier": tier} if verified is not None else None}
+
+    def test_thresholds_and_weights(self):
+        s = self.scoring.score(fixture_opp()["inputs"], [self.ev()], self.cfg)
         c = s["criteria"]
-        self.assertEqual(c["net_income"], 4)   # $30K in 25-60K band
-        self.assertEqual(c["capital"], 5)      # $0
-        self.assertEqual(c["time"], 4)         # 3 h/wk
-        self.assertEqual(c["time_to_revenue"], 4)
-        self.assertEqual(c["downside"], 5)
-        self.assertEqual(c["confidence"], 1)   # nothing verified
-        self.assertTrue(s["asymmetric"])
+        self.assertEqual(c["net_income"], 4)          # $30K base, supported by verified e2
+        self.assertEqual(c["time_roi"], 5)            # 30000 / (20 + 144) h = $183/h
+        self.assertAlmostEqual(sum(v["weight"] for v in self.cfg["criteria"].values()), 1.0)
+
+    def test_time_roi_uses_setup_plus_maintenance(self):
+        s = self.scoring.score(fixture_opp()["inputs"], [self.ev()], self.cfg)
+        self.assertEqual(s["year_one_hours"], 164.0)
+        self.assertAlmostEqual(s["return_per_hour_usd"], round(30000 / 164, 2))
+
+    def test_unsupported_income_drops_one_level(self):
+        i = fixture_opp(support={"income": "assumption"})["inputs"]
+        s = self.scoring.score(i, [self.ev()], self.cfg)
+        self.assertIn("income", s["unsupported"])
+        self.assertEqual(s["criteria"]["net_income"], 3)   # $30K is level 4, minus 1
+
+    def test_unverified_support_is_unsupported(self):
+        s = self.scoring.score(fixture_opp()["inputs"], [self.ev(verified=None)], self.cfg)
+        self.assertIn("income", s["unsupported"])
+
+    def test_income_cap_stops_tiny_income_ranking_high(self):
+        i = fixture_opp(income_conservative_usd=500, income_base_usd=1500, income_upside_usd=3000, setup_hours=1,
+                        maintenance_hours_per_month=0, automation=5, scalability=5, support={"income": ["test-opp#e2"]})["inputs"]
+        s = self.scoring.score(i, [self.ev()], self.cfg)
+        self.assertTrue(s["capped"]); self.assertEqual(s["income_multiplier"], 0.4)
+        self.assertGreater(s["raw_score"], 60); self.assertLess(s["score"], 35)
+        mid = self.scoring.score(fixture_opp(automation=2, scalability=2)["inputs"], [self.ev()], self.cfg)
+        self.assertGreater(mid["score"], s["score"])   # a $30K, more effortful idea outranks it
 
     def test_deterministic_and_hashed(self):
         i = fixture_opp()["inputs"]
         self.assertEqual(self.scoring.score(i, [], self.cfg), self.scoring.score(dict(i), [], self.cfg))
-        cfg2 = json.loads(json.dumps(self.cfg)); cfg2["groups"]["upside"]["weight"] = 0.31
+        cfg2 = json.loads(json.dumps(self.cfg)); cfg2["criteria"]["automation"]["weight"] = 0.16
         self.assertNotEqual(self.scoring.config_hash(self.cfg), self.scoring.config_hash(cfg2))
 
     def test_downside_flag_caps(self):
         s = self.scoring.score(fixture_opp(downside_flags=["employment contract"])["inputs"], [], self.cfg)
         self.assertEqual(s["criteria"]["downside"], 2)
-        self.assertFalse(s["asymmetric"])
 
-    def test_confidence_from_verifier_only(self):
-        ev = [{"domain": "a.com", "kind": "demand", "check": {"verified": True, "supports_claim": "yes", "tier": "B"}},
-              {"domain": "b.gov", "kind": "pricing", "check": {"verified": True, "supports_claim": "yes", "tier": "B"}}]
-        self.assertEqual(self.scoring.confidence_level(ev), 4)
-        self.assertEqual(self.scoring.confidence_level(ev[:1]), 2)
-        self.assertEqual(self.scoring.confidence_level([{"domain": "a.com", "kind": "demand", "check": None}]), 1)
-        ev[0]["check"]["tier"] = "A"
-        self.assertEqual(self.scoring.confidence_level(ev), 5)
+    def test_evidence_levels_need_independence_for_4(self):
+        two = [self.ev(domain="a.com"), self.ev(domain="b.gov", kind="pricing", eid="x")]
+        self.assertEqual(self.scoring.evidence_level(two), 3)
+        two[1]["origin"] = "verifier"
+        self.assertEqual(self.scoring.evidence_level(two), 4)
+        self.assertEqual(self.scoring.evidence_level(two[:1]), 2)
+        self.assertEqual(self.scoring.evidence_level([self.ev(verified=None)]), 1)
+        two[0]["check"]["tier"] = "A"
+        self.assertEqual(self.scoring.evidence_level(two), 5)
 
     def test_incomplete_inputs_not_scored(self):
-        i = fixture_opp()["inputs"]; del i["competition"]
+        i = fixture_opp()["inputs"]; del i["setup_hours"]
         s = self.scoring.score(i, [], self.cfg)
-        self.assertFalse(s["complete"]); self.assertIn("competition", s["missing"])
+        self.assertFalse(s["complete"]); self.assertIn("setup_hours", s["missing"])
+
+    def test_v1_inputs_normalised(self):
+        v1 = {"net_income_low_usd": 0, "net_income_base_usd": 10000, "net_income_high_usd": 20000, "hours_per_week": 3}
+        n = self.scoring.normalize_inputs(v1)
+        self.assertEqual(n["income_base_usd"], 10000); self.assertEqual(n["maintenance_hours_per_month"], 13.0)
+
+    def test_gates(self):
+        o = fixture_opp(); o["classification"] = {"legality_status": "prohibited"}
+        g = self.scoring.gates(o, [self.ev()], self.cfg)
+        self.assertFalse(g["qualified"]); self.assertFalse(g["legality"]["pass"])
+        o = fixture_opp(max_loss_usd=20000); o["classification"] = {"legality_status": "clear"}
+        self.assertFalse(self.scoring.gates(o, [self.ev()], self.cfg)["risk"]["pass"])
+        o = fixture_opp(); o["classification"] = {"legality_status": "clear"}
+        self.assertFalse(self.scoring.gates(o, [], self.cfg)["evidence"]["pass"])
+        g = self.scoring.gates(o, [self.ev()], self.cfg)
+        self.assertTrue(g["qualified"]); self.assertTrue(g["zero_cost_test"])
 
 
 class TestLedger(Base):
@@ -131,7 +172,11 @@ class TestLedger(Base):
         self.assertEqual(self.ops.ingest_verification(v)["test-opp"], "research_candidate")
         v2 = {"run_id": "verify-2", "checks": [check("test-opp", "test-opp#e2")],
               "assessments": [{"opportunity": "test-opp", "recommended_stage": "validated", "challenges": "c"}]}
-        self.assertEqual(self.ops.ingest_verification(v2)["test-opp"], "validated")
+        # two verified Scout sources are not enough: validation needs one the Verifier found itself
+        self.assertEqual(self.ops.ingest_verification(v2)["test-opp"], "research_candidate")
+        v3 = {"run_id": "verify-3", "new_evidence": [dict(check("test-opp", "test-opp#v1"), id="test-opp#v1", url="https://www.census.gov/x", kind="market_size", claim="independent")],
+              "assessments": [{"opportunity": "test-opp", "recommended_stage": "validated"}]}
+        self.assertEqual(self.ops.ingest_verification(v3)["test-opp"], "validated")
 
     def test_verifier_lower_recommendation_wins(self):
         self.ops.ingest_scout(scout_run())
@@ -177,7 +222,9 @@ class TestHumanGate(Base):
     def _validated(self):
         self.ops.ingest_scout(scout_run())
         self.ops.ingest_verification({"run_id": "v", "checks": [check("test-opp", "test-opp#e1"), check("test-opp", "test-opp#e2")],
+                                      "new_evidence": [dict(check("test-opp", "test-opp#v1"), id="test-opp#v1", url="https://www.census.gov/x", kind="market_size", claim="independent")],
                                       "assessments": [{"opportunity": "test-opp", "recommended_stage": "validated"}]})
+        assert self.st()["opps"]["test-opp"]["stage"] == "validated"
 
     def _approval(self, decision="approve", limit=50, key="test-opp"):
         f = self.tmp / "approvals" / "a.md"
@@ -274,6 +321,73 @@ class TestCLV(Base):
         self.assertEqual(r["verdict"]["label"], "insufficient_evidence")
 
 
+class TestV2Controls(Base):
+    def test_scout_run_needs_v2_fields(self):
+        bad = fixture_opp(); del bad["track"]; del bad["inputs"]["support"]; bad["first_experiment"].pop("kill_threshold")
+        with self.assertRaises(self.ops.RuleViolation) as cm:
+            self.ops.ingest_scout(scout_run(opps=[bad]))
+        msg = str(cm.exception)
+        self.assertIn("track", msg); self.assertIn("support", msg); self.assertIn("kill_threshold", msg)
+
+    def test_near_duplicate_needs_new_information(self):
+        self.ops.ingest_scout(scout_run(opps=[fixture_opp("county-hazard-plan-work", title="County hazard mitigation plan consulting work")]))
+        dup = fixture_opp("hazard-plan-consulting", title="Hazard mitigation plan consulting work for counties")
+        r = self.ops.ingest_scout(scout_run(run_id="s2", opps=[dup]))
+        self.assertEqual(r["added"], []); self.assertEqual(r["skipped"][0]["near_duplicate_of"], "county-hazard-plan-work")
+        dup2 = dict(dup, new_information="New state program funds plan updates in 2027")
+        r = self.ops.ingest_scout(scout_run(run_id="s3", opps=[dup2]))
+        self.assertEqual(r["added"], ["hazard-plan-consulting"])
+
+    def test_blind_estimate_keeps_conservative_value(self):
+        self.ops.ingest_scout(scout_run())
+        self.ops.ingest_verification({"run_id": "v", "blind_estimates": {"test-opp": {"income_base_usd": 12000, "setup_hours": 60, "maintenance_hours_per_month": 4, "notes": "n"}}})
+        i = self.scoring.normalize_inputs(self.st()["opps"]["test-opp"]["inputs"])
+        self.assertEqual(i["income_base_usd"], 12000)   # lower than Scout's 30000 -> taken
+        self.assertEqual(i["setup_hours"], 60)          # higher than Scout's 20 -> taken
+        self.assertEqual(i["maintenance_hours_per_month"], 12)  # Scout's higher value kept
+
+    def test_independent_evidence_must_be_new(self):
+        self.ops.ingest_scout(scout_run())
+        with self.assertRaises(self.ops.RuleViolation):
+            self.ops.ingest_verification({"run_id": "v", "new_evidence": [dict(check("test-opp", "x"), id="test-opp#v1", url="https://www.sam.gov/opp/test-opp", kind="demand", claim="c")]})
+
+    def test_calibration_cannot_raise_income_or_cut_hours(self):
+        self.ops.ingest_scout(scout_run())
+        cl = {"track": "A", "income_type": "active", "legality_status": "clear"}
+        with self.assertRaises(self.ops.RuleViolation):
+            self.ops.ingest_calibration({"run_id": "c1", "updates": [{"opportunity": "test-opp", "classification": cl, "inputs": {"income_base_usd": 50000}}]})
+        with self.assertRaises(self.ops.RuleViolation):
+            self.ops.ingest_calibration({"run_id": "c1", "updates": [{"opportunity": "test-opp", "classification": cl, "inputs": {"setup_hours": 5}}]})
+        self.ops.ingest_calibration({"run_id": "c1", "updates": [{"opportunity": "test-opp", "classification": dict(cl, track="B"), "inputs": {"income_base_usd": 20000}}]})
+        o = self.st()["opps"]["test-opp"]
+        self.assertEqual(o["classification"]["track"], "B")
+
+    def test_needs_review_caps_stage(self):
+        o = fixture_opp(); o["legality_status"] = "needs_review"
+        self.ops.ingest_scout(scout_run(opps=[o]))
+        self.ops.ingest_verification({"run_id": "v", "checks": [check("test-opp", "test-opp#e1"), check("test-opp", "test-opp#e2")],
+                                      "new_evidence": [dict(check("test-opp", "x"), id="test-opp#v1", url="https://www.census.gov/x", kind="market_size", claim="c")],
+                                      "assessments": [{"opportunity": "test-opp", "recommended_stage": "validated"}]})
+        self.assertEqual(self.st()["opps"]["test-opp"]["stage"], "research_candidate")
+
+    def test_redact_removes_scout_numbers(self):
+        from engine import analysis
+        src = self.tmp / "run.json"; dst = self.tmp / "red.json"
+        src.write_text(json.dumps(scout_run()))
+        red = analysis.redact_run(src, dst)
+        txt = dst.read_text()
+        self.assertNotIn("income_base_usd", txt); self.assertNotIn("estimates_basis", txt)
+        self.assertEqual(len(red["opportunities"][0]["evidence"]), 2)
+
+    def test_sensitivity_runs(self):
+        from engine import analysis
+        self.ops.ingest_scout(scout_run(opps=[fixture_opp("one-opp"), fixture_opp("two-opp", income_base_usd=8000, support={"income": "assumption"})]))
+        self.ops.ingest_verification({"run_id": "v", "checks": [check("one-opp", "one-opp#e2"), check("two-opp", "two-opp#e2")]})
+        s = analysis.sensitivity()
+        self.assertEqual(s["scenarios"], 13)  # time_to_revenue at 5% cannot drop by 5 points
+        self.assertEqual(set(s["base_rank"]), {"one-opp", "two-opp"})
+
+
 class TestReport(Base):
     def test_report_outputs(self):
         self.ops.ingest_scout(scout_run())
@@ -282,6 +396,7 @@ class TestReport(Base):
         html = (self.tmp / "reports" / "dashboard.html").read_text()
         md = (self.tmp / "reports" / "brief.md").read_text()
         self.assertIn("saturated_market", html); self.assertIn("Rejected opportunities", md)
+        self.assertIn("Track A", md)
         self.assertTrue((self.tmp / "data" / "ledger.db").exists())
         self.assertTrue(r["chain_ok"])
 

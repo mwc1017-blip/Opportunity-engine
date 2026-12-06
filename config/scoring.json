@@ -1,90 +1,82 @@
 {
-  "version": "1.0.0",
-  "notes": "Every criterion is scored 1 (worst) to 5 (best) from the raw inputs below. Change thresholds or weights only through a reviewed PR; the config hash is stored with every score so old scores stay reproducible.",
+  "version": "2.0.0-calibration",
+  "status": "Initial calibration weights set by Matt on 2026-12-06. Treat as a hypothesis under test, not established fact.",
+  "notes": "Each criterion is scored 1 (worst) to 5 (best). Change thresholds or weights only through a reviewed PR; the config hash is stored with every score.",
   "criteria": {
     "net_income": {
       "label": "Realistic net income potential",
-      "input": "net_income_base_usd",
+      "weight": 0.25,
       "kind": "threshold_up",
       "thresholds": [2000, 10000, 25000, 60000],
-      "anchor": "Annual net income at steady state, base case: <$2K=1, $2-10K=2, $10-25K=3, $25-60K=4, >$60K=5"
+      "anchor": "Base-case annual income net of operating expenses: <$2K=1, $2-10K=2, $10-25K=3, $25-60K=4, >$60K=5. If the base case is not backed by a verified source, the score drops one level (minimum 1)."
     },
-    "demand": {
-      "label": "Evidence of actual demand or measurable edge",
-      "input": "demand_signal",
-      "kind": "direct",
-      "anchor": "1 model reasoning only; 2 anecdote or single forum post; 3 one hard signal (paid competitors, job postings, RFPs, search volume); 4 several independent hard signals; 5 paying customers or our own measured edge"
-    },
-    "capital": {
-      "label": "Initial capital requirement",
-      "input": "capital_usd",
-      "kind": "threshold_down",
-      "thresholds": [0, 1000, 5000, 25000],
-      "anchor": "$0=5, <=$1K=4, <=$5K=3, <=$25K=2, more=1"
-    },
-    "time": {
-      "label": "Ongoing time commitment",
-      "input": "hours_per_week",
-      "kind": "threshold_down",
-      "thresholds": [1, 4, 8, 15],
-      "anchor": "Hours per week after setup: <=1=5, <=4=4, <=8=3, <=15=2, more=1"
+    "evidence": {
+      "label": "Quality of supporting evidence",
+      "weight": 0.20,
+      "kind": "computed",
+      "anchor": "From verifier records only: 1 nothing verified; 2 one verified source; 3 two or more verified sources from distinct domains; 4 as 3 plus a verified demand or edge source and at least one source found independently of the Scout; 5 tier-A evidence (own data or signed agreement)."
     },
     "automation": {
       "label": "Automation potential",
-      "input": "automation",
+      "weight": 0.15,
       "kind": "direct",
-      "anchor": "1 every unit needs Matt; 3 half the work automatable; 5 runs without Matt except approvals"
+      "anchor": "1 every unit of income needs Matt's live time; 3 about half the work is automated; 5 runs without Matt except approvals and exceptions."
     },
-    "time_to_revenue": {
-      "label": "Time to first revenue",
-      "input": "months_to_first_revenue",
-      "kind": "threshold_down",
-      "thresholds": [1, 3, 6, 12],
-      "anchor": "Months: <=1=5, <=3=4, <=6=3, <=12=2, more=1"
+    "time_roi": {
+      "label": "Return on time invested",
+      "weight": 0.15,
+      "kind": "threshold_up",
+      "thresholds": [10, 25, 50, 100],
+      "anchor": "Base net income divided by year-one hours (setup + 12 x monthly maintenance): <$10/h=1, $10-25=2, $25-50=3, $50-100=4, >$100/h=5."
     },
     "scalability": {
       "label": "Scalability",
-      "input": "scalability",
+      "weight": 0.10,
       "kind": "direct",
-      "anchor": "1 income strictly tied to Matt's hours; 3 leverage via templates or staff; 5 near-zero marginal cost per customer"
-    },
-    "competition": {
-      "label": "Competitive intensity (inverted)",
-      "input": "competition",
-      "kind": "direct",
-      "anchor": "1 saturated, well-funded incumbents; 3 competitors exist but niche gaps visible; 5 few or no credible competitors"
+      "anchor": "1 income strictly tied to Matt's hours; 3 leverage via templates, tools or staff; 5 near-zero marginal cost per extra customer."
     },
     "downside": {
       "label": "Downside risk (inverted)",
-      "input": "max_loss_usd",
+      "weight": 0.10,
       "kind": "threshold_down",
       "thresholds": [100, 1000, 5000, 10000],
-      "anchor": "Worst realistic cash loss: <=$100=5, <=$1K=4, <=$5K=3, <=$10K=2, more=1. Career, legal or reputational exposure caps this at 2 via downside_flags."
+      "anchor": "Worst realistic cash loss: <=$100=5, <=$1K=4, <=$5K=3, <=$10K=2, more=1. Any downside flag (career, legal, terms-of-service, reputational) caps this at 2."
     },
-    "confidence": {
-      "label": "Confidence in supporting evidence",
-      "input": "computed",
-      "kind": "computed",
-      "anchor": "Computed from verifier records, never entered by the Scout: 1 nothing verified; 2 one verified source; 3 two or more verified sources from distinct domains; 4 as 3 plus a verified demand or edge source; 5 tier-A evidence (our own data or signed agreement)"
+    "time_to_revenue": {
+      "label": "Time to first revenue",
+      "weight": 0.05,
+      "kind": "threshold_down",
+      "thresholds": [1, 3, 6, 12],
+      "anchor": "Months: <=1=5, <=3=4, <=6=3, <=12=2, more=1."
     }
   },
-  "groups": {
-    "upside": {"weight": 0.30, "criteria": ["net_income", "scalability"]},
-    "protection": {"weight": 0.25, "criteria": ["capital", "downside"]},
-    "effort": {"weight": 0.25, "criteria": ["time", "automation", "time_to_revenue"]},
-    "market": {"weight": 0.20, "criteria": ["demand", "competition"]}
+  "unsupported_income_penalty_levels": 1,
+  "income_floor": {
+    "description": "Stops small-income opportunities ranking highly just because they take little time. The weighted score is multiplied by a factor set by the income criterion: under $2K x0.4, $2-10K x0.7, $10K and up x1.0. Matt's target is +$50K a year, so ideas under $10K cannot carry it alone.",
+    "multiplier_by_income_level": {"1": 0.4, "2": 0.7, "3": 1.0, "4": 1.0, "5": 1.0}
   },
-  "confidence_multiplier": {"base": 0.5, "per_point": 0.1},
-  "asymmetry_rule": {
-    "description": "Low downside, limited effort, meaningful upside",
-    "min": {"capital": 4, "downside": 4, "time": 3, "net_income": 3}
+  "gates": {
+    "evidence": "At least one verified source that supports a claim. Fails: not ranked with qualified opportunities, whatever its score.",
+    "legality": "legality_status must be 'clear' or 'needs_review'. 'prohibited' fails. 'needs_review' caps the stage at research_candidate until reviewed.",
+    "risk": {"max_loss_usd": 10000, "description": "Worst realistic loss above $10K fails. Any capital or loss above $0 needs an approval file before an experiment, under the zero-spend rule."},
+    "experiment": "Research candidates and above need a smallest practical experiment with a success metric and a kill threshold."
+  },
+  "tracks": {
+    "A": "Income acceleration: career advancement, promotions, consulting and professional income",
+    "B": "Automated income: AI agents, micro-SaaS, digital products, subscriptions, data monetization, automated services",
+    "C": "Experimental: emerging technologies, quantitative research, market inefficiencies, unconventional business models"
+  },
+  "income_types": {
+    "active": "Income stops when Matt stops working",
+    "semi_passive": "Mostly automated, but needs regular hands-on work (content, support, sales)",
+    "automated": "Runs without Matt apart from approvals, monitoring and exceptions"
   },
   "stage_gates": {
-    "speculative": "Any proposal with a stated hypothesis and a kill test.",
-    "research_candidate": {"min_verified_evidence": 1, "all_inputs_present": true},
-    "validated": {"min_verified_evidence": 2, "min_distinct_domains": 2, "requires_demand_or_edge_evidence": true, "min_confidence": 3},
-    "execution_ready": {"requires_stage": "validated", "requires_human_approval": true, "requires_experiment_plan": true}
+    "research_candidate": {"min_verified_evidence": 1, "all_inputs_present": true, "requires_experiment": true},
+    "validated": {"min_verified_evidence": 2, "min_distinct_domains": 2, "requires_demand_or_edge_evidence": true, "requires_independent_source": true, "min_evidence_level": 4},
+    "execution_ready": {"requires_stage": "validated", "requires_human_approval": true}
   },
+  "near_duplicate_jaccard": 0.5,
   "rejection_reasons": [
     "insufficient_evidence",
     "evidence_contradicts_claim",
@@ -98,6 +90,7 @@
     "duplicate",
     "unverifiable_source",
     "outside_mandate",
+    "time_sensitive_expired",
     "other"
   ]
 }

@@ -1,0 +1,287 @@
+{
+  "calibration_run": "2026-12-06-calibration-v2",
+  "generated": "2026-12-06T01:56:29+00:00",
+  "rows": [
+    {
+      "key": "senior-resilience-role",
+      "title": "Move to a senior operational-resilience role",
+      "track": "A",
+      "stage_before": "research_candidate",
+      "stage_after": "research_candidate",
+      "v1": 60.3,
+      "v2": 63.0,
+      "v2_raw": 63.0,
+      "capped": false,
+      "qualified": true,
+      "unsupported": [
+        "income",
+        "hours",
+        "months_to_first_revenue",
+        "max_loss"
+      ],
+      "rank_v1": 1,
+      "rank_v2": 1
+    },
+    {
+      "key": "fractional-operational-resilience",
+      "title": "Fractional operational-resilience and BC lead for regional banks, credit unions and fintechs",
+      "track": "A",
+      "stage_before": "research_candidate",
+      "stage_after": "research_candidate",
+      "v1": 42.7,
+      "v2": 35.7,
+      "v2_raw": 51.0,
+      "capped": true,
+      "qualified": true,
+      "unsupported": [
+        "income",
+        "hours",
+        "months_to_first_revenue",
+        "max_loss"
+      ],
+      "rank_v1": 6,
+      "rank_v2": 2
+    },
+    {
+      "key": "ciso-assistant-bcm-services",
+      "title": "Implementation services for open-source CISO Assistant's BCM and DORA modules",
+      "track": "A",
+      "stage_before": "speculative",
+      "stage_after": "speculative",
+      "v1": 44.1,
+      "v2": 35.0,
+      "v2_raw": 50.0,
+      "capped": true,
+      "qualified": true,
+      "unsupported": [
+        "income",
+        "hours",
+        "months_to_first_revenue",
+        "max_loss"
+      ],
+      "rank_v1": 4,
+      "rank_v2": 3
+    },
+    {
+      "key": "local-hazard-mitigation-planning",
+      "title": "Local hazard mitigation plan work for counties and towns",
+      "track": "A",
+      "stage_before": "research_candidate",
+      "stage_after": "research_candidate",
+      "v1": 52.0,
+      "v2": 35.0,
+      "v2_raw": 50.0,
+      "capped": true,
+      "qualified": true,
+      "unsupported": [
+        "income",
+        "hours",
+        "months_to_first_revenue",
+        "max_loss"
+      ],
+      "rank_v1": 2,
+      "rank_v2": 4
+    },
+    {
+      "key": "ai-dependency-continuity",
+      "title": "Fixed-fee AI-dependency continuity assessments",
+      "track": "A",
+      "stage_before": "speculative",
+      "stage_after": "speculative",
+      "v1": 42.1,
+      "v2": 34.3,
+      "v2_raw": 49.0,
+      "capped": true,
+      "qualified": true,
+      "unsupported": [
+        "income",
+        "hours",
+        "months_to_first_revenue",
+        "max_loss"
+      ],
+      "rank_v1": 7,
+      "rank_v2": 5
+    },
+    {
+      "key": "openfema-hazard-briefs",
+      "title": "Automated county hazard-history briefs from OpenFEMA data",
+      "track": "B",
+      "stage_before": "speculative",
+      "stage_after": "speculative",
+      "v1": 50.4,
+      "v2": 22.8,
+      "v2_raw": 57.0,
+      "capped": true,
+      "qualified": true,
+      "unsupported": [
+        "income",
+        "hours",
+        "months_to_first_revenue",
+        "max_loss"
+      ],
+      "rank_v1": 3,
+      "rank_v2": 6
+    },
+    {
+      "key": "bc-exam-prep-course",
+      "title": "Self-paced business continuity certification prep with a practice-question bank",
+      "track": "B",
+      "stage_before": "speculative",
+      "stage_after": "speculative",
+      "v1": 43.6,
+      "v2": 19.2,
+      "v2_raw": 48.0,
+      "capped": true,
+      "qualified": true,
+      "unsupported": [
+        "income",
+        "hours",
+        "months_to_first_revenue",
+        "max_loss"
+      ],
+      "rank_v1": 5,
+      "rank_v2": 7
+    },
+    {
+      "key": "sports-model-edge-audit",
+      "title": "Prove or disprove the edge in Matt's existing sports models",
+      "track": "C",
+      "stage_before": "research_candidate",
+      "stage_after": "research_candidate",
+      "v1": 42.1,
+      "v2": 18.4,
+      "v2_raw": 46.0,
+      "capped": true,
+      "qualified": true,
+      "unsupported": [
+        "income",
+        "hours",
+        "months_to_first_revenue",
+        "max_loss"
+      ],
+      "rank_v1": 8,
+      "rank_v2": 8
+    },
+    {
+      "key": "expert-network-calls",
+      "title": "Paid expert calls on operational resilience and sports-betting analytics",
+      "track": "A",
+      "stage_before": "research_candidate",
+      "stage_after": "research_candidate",
+      "v1": 38.6,
+      "v2": 15.2,
+      "v2_raw": 38.0,
+      "capped": true,
+      "qualified": true,
+      "unsupported": [
+        "income",
+        "hours",
+        "months_to_first_revenue",
+        "max_loss"
+      ],
+      "rank_v1": 9,
+      "rank_v2": 9
+    },
+    {
+      "key": "kalshi-liquidity-rewards",
+      "title": "Earn Kalshi liquidity rewards by quoting sports markets at model prices",
+      "track": "C",
+      "stage_before": "rejected",
+      "stage_after": "rejected",
+      "v1": 43.3,
+      "v2": 18.8,
+      "v2_raw": 47.0,
+      "capped": true,
+      "qualified": false,
+      "unsupported": [
+        "income",
+        "hours",
+        "months_to_first_revenue",
+        "max_loss"
+      ],
+      "rank_v1": null,
+      "rank_v2": null
+    },
+    {
+      "key": "golf-ai-swing-app",
+      "title": "AI swing-analysis subscription app for the golf audience",
+      "track": "B",
+      "stage_before": "rejected",
+      "stage_after": "rejected",
+      "v1": 39.9,
+      "v2": 18.8,
+      "v2_raw": 47.0,
+      "capped": true,
+      "qualified": false,
+      "unsupported": [
+        "income",
+        "hours",
+        "months_to_first_revenue",
+        "max_loss"
+      ],
+      "rank_v1": null,
+      "rank_v2": null
+    },
+    {
+      "key": "sportsbook-promo-extraction",
+      "title": "Matched betting of sportsbook promotions",
+      "track": "C",
+      "stage_before": "rejected",
+      "stage_after": "rejected",
+      "v1": 33.5,
+      "v2": 14.4,
+      "v2_raw": 36.0,
+      "capped": true,
+      "qualified": false,
+      "unsupported": [
+        "income",
+        "hours",
+        "months_to_first_revenue",
+        "max_loss"
+      ],
+      "rank_v1": null,
+      "rank_v2": null
+    }
+  ],
+  "sensitivity": {
+    "step": 0.05,
+    "scenarios": 13,
+    "base_rank": {
+      "senior-resilience-role": 1,
+      "fractional-operational-resilience": 2,
+      "ciso-assistant-bcm-services": 3,
+      "local-hazard-mitigation-planning": 4,
+      "ai-dependency-continuity": 5,
+      "openfema-hazard-briefs": 6,
+      "bc-exam-prep-course": 7,
+      "sports-model-edge-audit": 8,
+      "expert-network-calls": 9
+    },
+    "max_rank_shift": {
+      "local-hazard-mitigation-planning": 1,
+      "expert-network-calls": 0,
+      "fractional-operational-resilience": 1,
+      "senior-resilience-role": 0,
+      "sports-model-edge-audit": 0,
+      "openfema-hazard-briefs": 0,
+      "ciso-assistant-bcm-services": 2,
+      "ai-dependency-continuity": 2,
+      "bc-exam-prep-course": 0
+    },
+    "top3_changed_in": 4
+  },
+  "independence": [
+    {
+      "run_id": "2026-12-06-verify",
+      "saw_scout_estimates": true,
+      "evidence_rechecked": 18,
+      "evidence_found_independently": 0,
+      "blind_estimates": 0,
+      "conservative_adjustments": 18,
+      "rejections": 3,
+      "share_independent_sources": 0.0
+    }
+  ],
+  "config_v1": "c304b8368a66",
+  "config_v2": "f93d7f306881"
+}

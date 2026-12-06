@@ -15,18 +15,25 @@
       "key": "lowercase-slug",
       "title": "Short name",
       "category": "one of the categories in .claude/agents/scout.md",
+      "track": "A | B | C",
+      "income_type": "active | semi_passive | automated",
+      "legality_status": "clear | needs_review | prohibited",
+      "legality_note": "Required unless clear.",
+      "new_information": "Only when re-proposing something similar to an existing entry.",
       "summary": "Two or three sentences.",
       "hypothesis": "What must be true for this to pay.",
       "contrarian_angle": "Optional: why the conventional view may be wrong for Matt.",
       "kill_test": "Cheapest observation that would prove it wrong.",
-      "first_experiment": {"description": "...", "cost_usd": 0, "hours": 3, "success_metric": "..."},
+      "first_experiment": {"description": "Smallest practical test", "cost_usd": 0, "hours": 3, "success_metric": "...", "kill_threshold": "..."},
       "estimates_basis": "How the dollar and time inputs were estimated.",
       "inputs": {
-        "net_income_low_usd": 0, "net_income_base_usd": 15000, "net_income_high_usd": 60000,
-        "demand_signal": 3, "capital_usd": 0, "hours_per_week": 4, "automation": 2,
-        "months_to_first_revenue": 4, "scalability": 2, "competition": 3, "max_loss_usd": 200,
-        "p_success": 0.25, "setup_hours": 20, "ongoing_cost_usd_per_year": 0,
-        "downside_flags": ["employment contract: outside work clause"]
+        "income_conservative_usd": 0, "income_base_usd": 15000, "income_upside_usd": 60000,
+        "operating_cost_usd_per_year": 600, "capital_usd": 0,
+        "setup_hours": 40, "maintenance_hours_per_month": 10,
+        "automation": 3, "scalability": 4, "months_to_first_revenue": 4, "max_loss_usd": 200,
+        "competition": 3,
+        "downside_flags": ["platform dependency"],
+        "support": {"income": "assumption", "hours": "assumption", "months_to_first_revenue": "assumption", "max_loss": ["lowercase-slug#e2"]}
       },
       "evidence": [
         {"id": "lowercase-slug#e1", "url": "https://...", "kind": "demand", "claim": "The specific claim this page supports."}
@@ -47,6 +54,14 @@
   "model": "claude-...",
   "verifies_run": "2026-12-06-scout",
   "cost": {"cash_usd": 0, "basis": "included in existing Claude plan"},
+  "blind": true,
+  "new_evidence": [
+    {"opportunity": "lowercase-slug", "id": "lowercase-slug#v1", "url": "https://a-source-the-scout-did-not-cite", "kind": "competition",
+     "claim": "What it shows", "fetched": true, "retrieved_at": "...", "quote_found": "exact words", "supports_claim": "yes", "tier": "B", "notes": ""}
+  ],
+  "blind_estimates": {
+    "lowercase-slug": {"income_base_usd": 8000, "setup_hours": 60, "maintenance_hours_per_month": 12, "notes": "What the estimate rests on"}
+  },
   "checks": [
     {"opportunity": "lowercase-slug", "evidence_id": "lowercase-slug#e1", "fetched": true,
      "retrieved_at": "2026-12-06T02:30:00Z", "quote_found": "exact words from the page",
@@ -55,7 +70,8 @@
   "assessments": [
     {"opportunity": "lowercase-slug", "recommended_stage": "research_candidate",
      "challenges": "Strongest case against.",
-     "adjusted_inputs": {"demand_signal": 2}, "adjustment_reason": "Only one hard signal.",
+     "adjusted_inputs": {"income_base_usd": 9000}, "adjustment_reason": "Only one hard signal.",
+     "classification": {"track": "C", "income_type": "semi_passive", "legality_status": "needs_review", "legality_note": "..."},
      "reject": null}
   ]
 }

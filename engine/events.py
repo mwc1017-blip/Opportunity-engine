@@ -26,6 +26,8 @@ ACTORS = {"scout", "verifier", "quant", "human", "system"}
 EVENT_TYPES = {
     "run.recorded",
     "opportunity.proposed",
+    "opportunity.annotated",
+    "estimate.blind",
     "evidence.added",
     "evidence.checked",
     "inputs.adjusted",

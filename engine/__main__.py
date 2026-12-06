@@ -2,7 +2,11 @@
 
 Commands
   ingest-scout FILE             add a Scout run (opportunities + evidence)
-  ingest-verify FILE            add a Verifier run (checks + assessments)
+  ingest-verify FILE            add a Verifier run (checks, independent sources, blind estimates, assessments)
+  ingest-calibration FILE       re-annotate existing opportunities for a new scoring version
+  redact SCOUT_FILE OUT         strip the Scout's numbers for blind verification
+  calibration-report RUN_ID     before/after ranks, weight sensitivity, verifier independence
+  independence                  verifier independence metrics per run
   score [KEY]                   print reproducible scores
   report                        write reports/brief.md, reports/dashboard.html, data/ledger.db
   check                         verify the hash chain and print pipeline counts
@@ -23,7 +27,7 @@ import argparse
 import json
 import sys
 
-from . import clv, ops, report
+from . import analysis, clv, ops, report
 from . import events as E
 from .scoring import load_config, score
 from .state import evidence_list, fold
@@ -34,6 +38,10 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("ingest-scout").add_argument("file")
     sub.add_parser("ingest-verify").add_argument("file")
+    sub.add_parser("ingest-calibration").add_argument("file")
+    p = sub.add_parser("redact"); p.add_argument("src"); p.add_argument("dst")
+    sub.add_parser("calibration-report").add_argument("run_id")
+    sub.add_parser("independence")
     sub.add_parser("score").add_argument("key", nargs="?")
     sub.add_parser("report")
     sub.add_parser("check")
@@ -54,6 +62,16 @@ def main(argv=None) -> int:
             print(json.dumps(ops.ingest_scout(ops.load_json(a.file)), indent=2))
         elif a.cmd == "ingest-verify":
             print(json.dumps(ops.ingest_verification(ops.load_json(a.file)), indent=2))
+        elif a.cmd == "ingest-calibration":
+            print(json.dumps(ops.ingest_calibration(ops.load_json(a.file)), indent=2))
+        elif a.cmd == "redact":
+            red = analysis.redact_run(a.src, a.dst)
+            print(f"wrote {a.dst}: {len(red['opportunities'])} opportunities, Scout estimates removed")
+        elif a.cmd == "calibration-report":
+            d = analysis.calibration_report(a.run_id)
+            print(f"wrote reports/calibration.md and reports/calibration.json · top-3 changed in {d['sensitivity']['top3_changed_in']} of {d['sensitivity']['scenarios']} weight scenarios")
+        elif a.cmd == "independence":
+            print(json.dumps(analysis.independence(), indent=2))
         elif a.cmd == "score":
             cfg = load_config()
             st = fold(E.read_events())

@@ -1,0 +1,279 @@
+{
+  "run_id": "2026-12-06-calibration-v2",
+  "started_at": "2026-12-06T02:10:00+00:00",
+  "purpose": "Re-annotate run-1 opportunities for scoring v2: tracks, income type, legality status, support map, smallest experiments with kill thresholds. Calibration may only make estimates more conservative.",
+  "cost_basis": "included in Matt's existing Claude plan",
+  "updates": [
+    {
+      "opportunity": "local-hazard-mitigation-planning",
+      "classification": {
+        "track": "A",
+        "income_type": "active",
+        "legality_status": "needs_review",
+        "legality_note": "Matt's employment agreement may restrict outside work or competing services; unreviewed"
+      },
+      "inputs": {
+        "support": {
+          "income": "assumption",
+          "hours": "assumption",
+          "months_to_first_revenue": "assumption",
+          "max_loss": "assumption"
+        },
+        "operating_cost_usd_per_year": 1000,
+        "income_base_usd": 14000,
+        "income_upside_usd": 79000
+      },
+      "first_experiment": {
+        "description": "Collect award amounts, winners and scopes for 10 recent county hazard mitigation plan RFPs from public procurement records. No outreach.",
+        "cost_usd": 0,
+        "hours": 4,
+        "success_metric": "Median award $60K+ and at least 3 winning firms that use subcontractors",
+        "kill_threshold": "Median award under $40K, or no evidence of subcontracting in 10 award records"
+      },
+      "reason": "v2 calibration: professional liability insurance assumed at $1K/yr (unsourced) and deducted from base and upside"
+    },
+    {
+      "opportunity": "expert-network-calls",
+      "classification": {
+        "track": "A",
+        "income_type": "active",
+        "legality_status": "needs_review",
+        "legality_note": "Employer confidentiality and outside-work policy unreviewed"
+      },
+      "inputs": {
+        "support": {
+          "income": "assumption",
+          "hours": "assumption",
+          "months_to_first_revenue": "assumption",
+          "max_loss": "assumption"
+        }
+      },
+      "first_experiment": {
+        "description": "Matt reads his employer's outside-work and confidentiality policy, then drafts profiles for 3 networks for review. Registration needs approval.",
+        "cost_usd": 0,
+        "hours": 2,
+        "success_metric": "Policy allows paid expert calls",
+        "kill_threshold": "Policy prohibits paid consultations in Matt's field"
+      }
+    },
+    {
+      "opportunity": "fractional-operational-resilience",
+      "classification": {
+        "track": "A",
+        "income_type": "active",
+        "legality_status": "needs_review",
+        "legality_note": "Matt's employment agreement may restrict outside work or competing services; unreviewed"
+      },
+      "inputs": {
+        "support": {
+          "income": "assumption",
+          "hours": "assumption",
+          "months_to_first_revenue": "assumption",
+          "max_loss": "assumption"
+        },
+        "operating_cost_usd_per_year": 1000,
+        "income_base_usd": 19000,
+        "income_upside_usd": 69000
+      },
+      "first_experiment": {
+        "description": "Matt reads the outside-work and non-compete clauses in his employment agreement (about 30 minutes) before any further work.",
+        "cost_usd": 0,
+        "hours": 1,
+        "success_metric": "Agreement allows non-competing outside consulting",
+        "kill_threshold": "Agreement prohibits outside consulting or competing services"
+      },
+      "reason": "v2 calibration: professional liability insurance assumed at $1K/yr (unsourced) and deducted"
+    },
+    {
+      "opportunity": "senior-resilience-role",
+      "classification": {
+        "track": "A",
+        "income_type": "active",
+        "legality_status": "clear"
+      },
+      "inputs": {
+        "support": {
+          "income": "assumption",
+          "hours": "assumption",
+          "months_to_first_revenue": "assumption",
+          "max_loss": "assumption"
+        }
+      },
+      "first_experiment": {
+        "description": "Sample 30 US operational-resilience and BC manager postings with published pay ranges; record requirements and midpoints.",
+        "cost_usd": 0,
+        "hours": 3,
+        "success_metric": "5+ postings Matt qualifies for with midpoint $165K or more",
+        "kill_threshold": "Fewer than 5 qualifying postings with midpoint $165K or more"
+      }
+    },
+    {
+      "opportunity": "kalshi-liquidity-rewards",
+      "classification": {
+        "track": "C",
+        "income_type": "automated",
+        "legality_status": "clear",
+        "legality_note": "CFTC-regulated exchange; state residency eligibility unreviewed"
+      },
+      "inputs": {
+        "support": {
+          "income": "assumption",
+          "hours": "assumption",
+          "months_to_first_revenue": "assumption",
+          "max_loss": "assumption"
+        }
+      }
+    },
+    {
+      "opportunity": "sports-model-edge-audit",
+      "classification": {
+        "track": "C",
+        "income_type": "semi_passive",
+        "legality_status": "needs_review",
+        "legality_note": "Legality of sports betting depends on Matt's state"
+      },
+      "inputs": {
+        "support": {
+          "income": "assumption",
+          "hours": "assumption",
+          "months_to_first_revenue": "assumption",
+          "max_loss": "assumption"
+        }
+      },
+      "first_experiment": {
+        "description": "Matt exports his bet log; run python -m engine clv-audit with a holdout date fixed before looking at results.",
+        "cost_usd": 0,
+        "hours": 2,
+        "success_metric": "Verdict edge_supported or clv_positive_roi_unproven",
+        "kill_threshold": "Fewer than 500 out-of-sample bets, or mean CLV 95% interval upper bound at or below zero"
+      }
+    },
+    {
+      "opportunity": "openfema-hazard-briefs",
+      "classification": {
+        "track": "B",
+        "income_type": "automated",
+        "legality_status": "clear"
+      },
+      "inputs": {
+        "support": {
+          "income": "assumption",
+          "hours": "assumption",
+          "months_to_first_revenue": "assumption",
+          "max_loss": "assumption"
+        }
+      },
+      "first_experiment": {
+        "description": "Generate one sample hazard-history brief for Matt's county from OpenFEMA and show it to 5 contacts Matt chooses.",
+        "cost_usd": 0,
+        "hours": 6,
+        "success_metric": "2 of 5 would pay or would use it in a proposal",
+        "kill_threshold": "0 of 5 would pay or use it"
+      }
+    },
+    {
+      "opportunity": "ciso-assistant-bcm-services",
+      "classification": {
+        "track": "A",
+        "income_type": "active",
+        "legality_status": "clear"
+      },
+      "inputs": {
+        "support": {
+          "income": "assumption",
+          "hours": "assumption",
+          "months_to_first_revenue": "assumption",
+          "max_loss": "assumption"
+        }
+      },
+      "first_experiment": {
+        "description": "Review the project's issues, discussions and partner pages for paid-implementation demand. No contact.",
+        "cost_usd": 0,
+        "hours": 3,
+        "success_metric": "A partner program exists, or 5+ requests for BCM or DORA setup help in 12 months",
+        "kill_threshold": "No partner program and fewer than 5 such requests"
+      }
+    },
+    {
+      "opportunity": "ai-dependency-continuity",
+      "classification": {
+        "track": "A",
+        "income_type": "active",
+        "legality_status": "needs_review",
+        "legality_note": "Matt's employment agreement may restrict outside work or competing services; unreviewed"
+      },
+      "inputs": {
+        "support": {
+          "income": "assumption",
+          "hours": "assumption",
+          "months_to_first_revenue": "assumption",
+          "max_loss": "assumption"
+        }
+      },
+      "first_experiment": {
+        "description": "Draft a one-page offer and a 20-question assessment for Matt to show to 10 risk or IT contacts he chooses.",
+        "cost_usd": 0,
+        "hours": 5,
+        "success_metric": "2 of 10 ask for a proposal",
+        "kill_threshold": "0 of 10 rate AI-vendor outage as a top-10 continuity concern"
+      }
+    },
+    {
+      "opportunity": "bc-exam-prep-course",
+      "classification": {
+        "track": "B",
+        "income_type": "semi_passive",
+        "legality_status": "needs_review",
+        "legality_note": "Certification bodies' rules on third-party prep content unreviewed"
+      },
+      "inputs": {
+        "support": {
+          "income": "assumption",
+          "hours": "assumption",
+          "months_to_first_revenue": "assumption",
+          "max_loss": "assumption"
+        }
+      },
+      "first_experiment": {
+        "description": "Read DRI and BCI rules on third-party exam prep and estimate search demand with free tools.",
+        "cost_usd": 0,
+        "hours": 3,
+        "success_metric": "Third-party prep allowed and steady search demand",
+        "kill_threshold": "Third-party prep prohibited, or under 100 monthly searches"
+      }
+    },
+    {
+      "opportunity": "golf-ai-swing-app",
+      "classification": {
+        "track": "B",
+        "income_type": "semi_passive",
+        "legality_status": "clear"
+      },
+      "inputs": {
+        "support": {
+          "income": "assumption",
+          "hours": "assumption",
+          "months_to_first_revenue": "assumption",
+          "max_loss": "assumption"
+        }
+      }
+    },
+    {
+      "opportunity": "sportsbook-promo-extraction",
+      "classification": {
+        "track": "C",
+        "income_type": "active",
+        "legality_status": "clear",
+        "legality_note": "Legal, but prohibited by sportsbook terms"
+      },
+      "inputs": {
+        "support": {
+          "income": "assumption",
+          "hours": "assumption",
+          "months_to_first_revenue": "assumption",
+          "max_loss": "assumption"
+        }
+      }
+    }
+  ]
+}
